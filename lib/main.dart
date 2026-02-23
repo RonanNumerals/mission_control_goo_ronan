@@ -26,6 +26,25 @@ class _CounterWidgetState extends State<CounterWidget> {
   // set counter value
   int _counter = 0;
 
+  // 1. Helper for the Visual Countdown Status (Colors)
+  Color _getCounterColor() {
+    if (_counter == 0) {
+      return Colors.red;
+    } else if (_counter >= 1 && _counter <= 50) {
+      return Colors.orange;
+    } else {
+      return Colors.green; // For values > 50
+    }
+  }
+
+  // 2. Helper for the LIFTOFF Logic (Text)
+  String _getDisplayText() {
+    if (_counter >= 100) {
+      return 'LIFTOFF!';
+    }
+    return '$_counter';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,10 +56,14 @@ class _CounterWidgetState extends State<CounterWidget> {
         children: [
           Center(
             child: Container(
-              color: Colors.blue,
+              padding: const EdgeInsets.all(20.0), // Added some breathing room
               child: Text(
-                '$_counter',
-                style: const TextStyle(fontSize: 50.0),
+                _getDisplayText(), // Uses your new text logic
+                style: TextStyle(
+                  fontSize: 50.0,
+                  color: _getCounterColor(), // Uses your new color logic!
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
@@ -50,7 +73,10 @@ class _CounterWidgetState extends State<CounterWidget> {
             value: _counter.toDouble(),
             onChanged: (double value) {
               setState(() {
-                _counter = value.toInt();
+                // Ensure it absolutely cannot exceed 100
+                if (value.toInt() <= 100) {
+                  _counter = value.toInt();
+                }
               });
             },
             activeColor: Colors.blue,
