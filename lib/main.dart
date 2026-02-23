@@ -45,6 +45,27 @@ class _CounterWidgetState extends State<CounterWidget> {
     return '$_counter';
   }
 
+  // 3. Helper to show the Bonus Popup
+  void _showLiftoffDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('🚀 LIFTOFF!'),
+          content: const Text('Launch Successful! You have reached maximum fuel.'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // This safely dismisses the popup
+              },
+              child: const Text('Acknowledge'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,6 +96,10 @@ class _CounterWidgetState extends State<CounterWidget> {
               setState(() {
                 // Ensure it absolutely cannot exceed 100
                 if (value.toInt() <= 100) {
+                  // Trigger popup ONLY if we are transitioning to exactly 100
+                  if (_counter < 100 && value.toInt() == 100) {
+                    _showLiftoffDialog();
+                  }
                   _counter = value.toInt();
                 }
               });
@@ -91,6 +116,10 @@ class _CounterWidgetState extends State<CounterWidget> {
                   setState(() {
                     if (_counter < 100){
                       _counter += 1;
+                      // Trigger popup if this exact click brought us to 100
+                      if (_counter == 100) {
+                        _showLiftoffDialog();
+                      }
                     } else {
                       _counter = 100;
                     }
