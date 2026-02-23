@@ -56,6 +56,46 @@ class _CounterWidgetState extends State<CounterWidget> {
             activeColor: Colors.blue,
             inactiveColor: Colors.red,
           ),
+          SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    if (_counter < 100){
+                      _counter += 1;
+                    } else {
+                      _counter = 100;
+                    }
+                  });
+                },
+                child: const Text('Ignite'),
+              ),
+              SizedBox(width: 12),
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    if (_counter > 0) {
+                    _counter -= 1;
+                    } else {
+                      _counter = 0;
+                    }
+                  });
+                },
+                child: const Text('Decrement'),
+              ),
+              SizedBox(width: 12),
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    _counter = 0;
+                  });
+                },
+                child: const Text('Reset'),
+              ),
+            ],
+          )
         ],
       ),
     );
